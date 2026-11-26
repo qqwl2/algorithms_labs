@@ -1,4 +1,5 @@
 // нашагиваем шаги по карте и считаем оптимальные суммы
+// скорость и память = O(n * m)
 public class RoguelikePathFinder {
     public static class Result {
         public int coins;
@@ -16,6 +17,9 @@ public class RoguelikePathFinder {
 
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
+                if (i == 0 && j == 0) {
+                    continue;
+                }
                 if (i == 0) {
                     // верхняя строка: прийти можно только слева - шаг R
                     dp[i][j] = dp[i][j - 1] + grid[i][j];
@@ -36,7 +40,7 @@ public class RoguelikePathFinder {
                 }
             }
         }
-
+    
         Result result = new Result();
         result.coins = dp[n - 1][m - 1];
         result.path = path[n - 1][m - 1];
