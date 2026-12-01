@@ -99,9 +99,9 @@ public class AVLTree {
     //     x   C        z   C        x   y
     //    / \          / \          / \ / \
     //   A   z        x   D        A  B D  C
-    //  / \          / \
-    // B   D        A   B
-
+    //      / \      / \
+    //     B   D    A   B
+ 
     private Node insert(Node node, int x) {
         if (node == null)
             return new Node(x);
