@@ -1,3 +1,12 @@
+// скорость всегда O(log n). 
+// худший случай - дерево Фибоначчи. также O(log n)
+// высота идеального случая - (log n), худшего - (1,44 * log n)
+// худший случай берется из числа Фибоначчи
+// N(h) = N(h - 1) + N(h - 2) + 1 | M = N(h) + 1
+// M(h) = M(h - 1) + M(h - 2)
+// по формуле Бине при индексе -> +inf, (phi ^ -1) стремится к 0
+// F(h) = (phi^k)/sqrt(5)
+
 public class AVLTree {
     private static class Node {
         int key, height = 1;
@@ -60,20 +69,20 @@ public class AVLTree {
         node.height = (left > right ? left : right) + 1;
     }
 
-    private Node rotateRight(Node y) { //было:        стало:
-        Node x = y.left;               //     y             x
-        y.left = x.right;              //    / \           / \
-        x.right = y;                   //   x   C         A   y
-        fix(y);                        //  / \               / \
-        fix(x);                        // A   B             B   C
-        return x;
+    private Node rotateRight(Node node) {    //было:        стало:
+        Node temp = node.left;               //     y             x
+        node.left = temp.right;              //    / \           / \
+        temp.right = node;                   //   x   C         A   y
+        fix(node);                           //  / \               / \
+        fix(temp);                           // A   B             B   C
+        return temp;
     }
 
-    private Node rotateLeft(Node x) {
-        Node y = x.right;
-        x.right = y.left;
-        y.left = x;
-        fix(x);
+    private Node rotateLeft(Node node) {
+        Node y = node.right;
+        node.right = y.left;
+        y.left = node;
+        fix(node);
         fix(y);
         return y;
     }
